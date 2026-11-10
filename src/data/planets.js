@@ -888,6 +888,20 @@ Debido a su peculiar deriva y rotación errática en el vacío, este miniplaneta
     coordinates: "42°19'51.1\"N 0°29'46.6\"W",
     discoveryDate: '2026-11-01',
     equipment: 'DJI Mini 5 pro'
+  },
+  {
+    slug: 'planeta-bacun',
+    name: 'Planeta Bacún',
+    image: '../../assets/planets/Planeta_Bacun.jpg',
+    image360: '/pano360/bacun-norte.jpg',
+    description: `Este fascinante cuerpo celeste destaca por una geología de proporciones titánicas y formas geométricas imposibles. Su superficie está dominada por un inmenso bloque de piedra esculpido con precisión milimétrica, cuyas paredes verticales se alzan desafiantes frente al vacío del cosmos, coronadas por una meseta superior de pastos dorados y sutiles rastros de escarcha estelar.
+    
+    La atmósfera que envuelve este astro es de una transparencia deslumbrante, bañada por la luz intensa de una estrella cercana que proyecta largos haces sobre los valles abisales circundantes. No se detectan asentamientos tecnológicos evidentes en su superficie pulida, pero la perfección de sus cortes minerales sugiere la mano de arquitectos cósmicos ancestrales. Es un mundo-monolito, un bastión de silencio y piedra pura que desafía la erosión del tiempo en los confines del sector.`,
+    nombreCientifico: '84CÚZ',
+    location: 'Constelación de C0114R4D4',
+    coordinates: "42°40'58.5\"N 0°27'50.8\"W",
+    discoveryDate: '2026-11-06',
+    equipment: 'DJI Mini 5 pro'
   }
 
 ];

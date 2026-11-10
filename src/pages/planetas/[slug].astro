@@ -580,83 +580,182 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 				document.body.classList.remove('viewer-open');
 			};
 
-			const sharePlanet = async () => {
+			const shareMenuContainer = document.createElement('div');
+			shareMenuContainer.className = 'share-menu-container';
+			shareMenuContainer.innerHTML = `
+				<div class="share-menu" role="menu" aria-label="Opciones de compartir">
+					<button type="button" class="share-option" data-share-method="native" aria-label="Compartir con dispositivo">
+						<span class="share-icon">📤</span>
+						<span class="share-label">Compartir</span>
+					</button>
+					<button type="button" class="share-option" data-share-method="facebook" aria-label="Compartir en Facebook">
+						<span class="share-icon">f</span>
+						<span class="share-label">Facebook</span>
+					</button>
+					<button type="button" class="share-option" data-share-method="twitter" aria-label="Compartir en X">
+						<span class="share-icon">𝕏</span>
+						<span class="share-label">X</span>
+					</button>
+					<button type="button" class="share-option" data-share-method="bluesky" aria-label="Compartir en Bluesky">
+						<span class="share-icon">🦋</span>
+						<span class="share-label">Bluesky</span>
+					</button>
+					<button type="button" class="share-option" data-share-method="copy" aria-label="Copiar enlace">
+						<span class="share-icon">📋</span>
+						<span class="share-label">Copiar</span>
+					</button>
+				</div>
+			`;
+			document.body.appendChild(shareMenuContainer);
+
+			const shareMenu = shareMenuContainer.querySelector('.share-menu');
+			let shareMenuOpen = false;
+
+			const toggleShareMenu = () => {
+				shareMenuOpen = !shareMenuOpen;
+				shareMenuContainer.classList.toggle('is-open', shareMenuOpen);
+				if (shareMenuOpen) {
+					// Cerrar el menú si se hace click fuera
+					setTimeout(() => {
+						document.addEventListener('click', closeShareMenuOnClickOutside);
+					}, 0);
+				} else {
+					document.removeEventListener('click', closeShareMenuOnClickOutside);
+				}
+			};
+
+			const closeShareMenuOnClickOutside = (event) => {
+				if (!shareMenuContainer.contains(event.target)) {
+					shareMenuOpen = false;
+					shareMenuContainer.classList.remove('is-open');
+					document.removeEventListener('click', closeShareMenuOnClickOutside);
+				}
+			};
+
+			const sharePlanetVia = async (method) => {
 				const shareUrl = window.location.href;
 				const shareTitle = document.title;
 				const shareText = `Descubre ${shareTitle}`;
+				const imageUrl = mainImage?.getAttribute('data-share-src') || mainImage?.getAttribute('src');
+				const absoluteImageUrl = imageUrl ? new URL(imageUrl, window.location.origin).toString() : '';
 
-				const tryShareWithImage = async () => {
-					const imageUrl = mainImage?.getAttribute('data-share-src') || mainImage?.getAttribute('src');
-					if (!imageUrl || !navigator.canShare) {
-						return false;
-					}
-
+				const getImageBlob = async () => {
+					if (!imageUrl) return null;
 					try {
 						const response = await fetch(imageUrl);
-						if (!response.ok) {
-							return false;
-						}
-
-						const blob = await response.blob();
-						const fileType = blob.type || 'image/jpeg';
-						const extension = (fileType.split('/')[1] || 'jpg').split(';')[0];
-						const safeTitle = shareTitle
-							.toLowerCase()
-							.replace(/[^a-z0-9]+/g, '-')
-							.replace(/^-+|-+$/g, '') || 'miniplaneta';
-						const imageFile = new File([blob], `${safeTitle}.${extension}`, {
-							type: fileType,
-						});
-
-						if (!navigator.canShare({ files: [imageFile] })) {
-							return false;
-						}
-
-						await navigator.share({
-							title: shareTitle,
-							text: shareText,
-							url: shareUrl,
-							files: [imageFile],
-						});
-
-						return true;
+						if (!response.ok) return null;
+						return await response.blob();
 					} catch {
-						return false;
+						return null;
 					}
 				};
 
-				if (navigator.share) {
-					try {
-						const sharedWithImage = await tryShareWithImage();
-						if (sharedWithImage) {
-							return;
-						}
+				switch (method) {
+					case 'native': {
+						const tryShareWithImage = async () => {
+							if (!navigator.canShare) return false;
+							try {
+								const blob = await getImageBlob();
+								if (!blob) return false;
 
-						await navigator.share({
-							title: shareTitle,
-							text: shareText,
-							url: shareUrl,
-						});
-						return;
-					} catch (error) {
-						if (error && error.name === 'AbortError') {
-							return;
+								const fileType = blob.type || 'image/jpeg';
+								const extension = (fileType.split('/')[1] || 'jpg').split(';')[0];
+								const safeTitle = shareTitle
+									.toLowerCase()
+									.replace(/[^a-z0-9]+/g, '-')
+									.replace(/^-+|-+$/g, '') || 'miniplaneta';
+								const imageFile = new File([blob], `${safeTitle}.${extension}`, {
+									type: fileType,
+								});
+
+								if (!navigator.canShare({ files: [imageFile] })) {
+									return false;
+								}
+
+								await navigator.share({
+									title: shareTitle,
+									text: shareText,
+									url: shareUrl,
+									files: [imageFile],
+								});
+								return true;
+							} catch {
+								return false;
+							}
+						};
+
+						if (navigator.share) {
+							try {
+								const sharedWithImage = await tryShareWithImage();
+								if (sharedWithImage) {
+									toggleShareMenu();
+									return;
+								}
+
+								await navigator.share({
+									title: shareTitle,
+									text: shareText,
+									url: shareUrl,
+								});
+								toggleShareMenu();
+								return;
+							} catch (error) {
+								if (error?.name !== 'AbortError') {
+									// Fallback a copiar enlace
+									await sharePlanetVia('copy');
+								}
+							}
 						}
+						break;
+					}
+
+					case 'facebook': {
+						const url = new URL('https://www.facebook.com/sharer/sharer.php');
+						url.searchParams.set('u', shareUrl);
+						url.searchParams.set('quote', shareText);
+						window.open(url.toString(), 'facebook-share', 'width=600,height=400');
+						toggleShareMenu();
+						break;
+					}
+
+					case 'twitter': {
+						const url = new URL('https://twitter.com/intent/tweet');
+						url.searchParams.set('url', shareUrl);
+						url.searchParams.set('text', shareText);
+						window.open(url.toString(), 'twitter-share', 'width=550,height=420');
+						toggleShareMenu();
+						break;
+					}
+
+					case 'bluesky': {
+						const url = new URL('https://bsky.app/intent/compose');
+						url.searchParams.set('text', `${shareText}\n\n${shareUrl}`);
+						window.open(url.toString(), 'bluesky-share', 'width=600,height=400');
+						toggleShareMenu();
+						break;
+					}
+
+					case 'copy': {
+						try {
+							await navigator.clipboard.writeText(shareUrl);
+							alert('Enlace copiado al portapapeles');
+						} catch {
+							const tempInput = document.createElement('input');
+							tempInput.value = shareUrl;
+							document.body.appendChild(tempInput);
+							tempInput.select();
+							document.execCommand('copy');
+							document.body.removeChild(tempInput);
+							alert('Enlace copiado al portapapeles');
+						}
+						toggleShareMenu();
+						break;
 					}
 				}
+			};
 
-				try {
-					await navigator.clipboard.writeText(shareUrl);
-					alert('Enlace copiado al portapapeles');
-				} catch {
-					const tempInput = document.createElement('input');
-					tempInput.value = shareUrl;
-					document.body.appendChild(tempInput);
-					tempInput.select();
-					document.execCommand('copy');
-					document.body.removeChild(tempInput);
-					alert('Enlace copiado al portapapeles');
-				}
+			const sharePlanet = () => {
+				toggleShareMenu();
 			};
 
 			const likeStorageScope = currentPlanetSlug || window.location.pathname;
@@ -899,6 +998,16 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 				descriptionToggle.textContent = willExpand ? 'Leer menos' : 'Leer más...';
 				descriptionToggle.setAttribute('aria-expanded', String(willExpand));
 			});
+
+			shareMenu?.querySelectorAll('[data-share-method]').forEach((btn) => {
+				btn.addEventListener('click', (e) => {
+					const method = btn.getAttribute('data-share-method');
+					if (method) {
+						sharePlanetVia(method);
+					}
+				});
+			});
+
 			mainImage?.addEventListener('click', openViewer);
 			closeViewerButton?.addEventListener('click', closeViewer);
 			zoomInButton?.addEventListener('click', () => applyZoom(zoomLevel + ZOOM_STEP));
@@ -928,7 +1037,13 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 
 			document.addEventListener('keydown', (event) => {
 				if (event.key === 'Escape') {
-					closeViewer();
+					if (shareMenuOpen) {
+						shareMenuOpen = false;
+						shareMenuContainer.classList.remove('is-open');
+						document.removeEventListener('click', closeShareMenuOnClickOutside);
+					} else {
+						closeViewer();
+					}
 				}
 			});
 
@@ -1457,6 +1572,100 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 		border: 1px solid var(--stroke);
 		background: transparent;
 		color: var(--text);
+	}
+
+	.share-menu-container {
+		position: fixed;
+		inset: 0;
+		display: none;
+		z-index: 50;
+		pointer-events: none;
+	}
+
+	.share-menu-container.is-open {
+		pointer-events: auto;
+	}
+
+	.share-menu {
+		position: fixed;
+		bottom: 2rem;
+		left: 50%;
+		transform: translateX(-50%) translateY(120px);
+		display: flex;
+		flex-direction: column;
+		gap: .5rem;
+		padding: .8rem;
+		border-radius: 1rem;
+		border: 1px solid var(--stroke);
+		background: linear-gradient(135deg, rgba(18, 12, 32, 0.96), rgba(30, 18, 50, 0.92));
+		backdrop-filter: blur(16px);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+		transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+		pointer-events: none;
+	}
+
+	.share-menu-container.is-open .share-menu {
+		transform: translateX(-50%) translateY(0);
+		pointer-events: auto;
+	}
+
+	.share-option {
+		display: flex;
+		align-items: center;
+		gap: .6rem;
+		padding: .6rem .9rem;
+		min-width: 140px;
+		border: 1px solid rgba(255, 255, 255, 0.15);
+		border-radius: .7rem;
+		background: rgba(255, 255, 255, 0.05);
+		color: var(--text);
+		font-family: inherit;
+		font-size: .88rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 200ms ease;
+		white-space: nowrap;
+	}
+
+	.share-option:hover {
+		background: rgba(77, 208, 225, 0.18);
+		border-color: rgba(77, 208, 225, 0.5);
+		transform: translateX(4px);
+	}
+
+	.share-option:active {
+		transform: translateX(2px);
+	}
+
+	.share-icon {
+		display: inline-block;
+		min-width: 1.2rem;
+		text-align: center;
+		font-weight: 700;
+		font-size: 1.1rem;
+	}
+
+	.share-label {
+		flex: 1;
+		text-align: left;
+	}
+
+	@media (max-width: 480px) {
+		.share-menu {
+			bottom: 1rem;
+			left: 1rem;
+			right: 1rem;
+			max-width: calc(100vw - 2rem);
+			transform: translateY(120px);
+		}
+
+		.share-menu-container.is-open .share-menu {
+			transform: translateY(0);
+		}
+
+		.share-option {
+			min-width: auto;
+		}
 	}
 
 

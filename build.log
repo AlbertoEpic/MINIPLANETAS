@@ -1,0 +1,179 @@
+
+> miniplanetas@0.0.1 build
+> astro build
+
+[2m13:46:59[22m [34m[vite][39m Re-optimizing dependencies because lockfile has changed
+[2m13:47:00[22m [34m[types][39m Generated [2m220ms[22m
+[2m13:47:00[22m [34m[build][39m output: [34m"static"[39m
+[2m13:47:00[22m [34m[build][39m mode: [34m"static"[39m
+[2m13:47:00[22m [34m[build][39m directory: [34mC:\Users\USER\Desktop\MINIPLANETAS-SQLP\MINIPLANETAS\dist\[39m
+[2m13:47:00[22m [34m[build][39m Collecting build info...
+[2m13:47:00[22m [34m[build][39m [32m✓ Completed in 246ms.[39m
+[2m13:47:00[22m [34m[build][39m Building static entrypoints...
+[2m13:47:01[22m [34m[vite][39m [32m✓ built in 933ms[39m
+[2m13:47:03[22m [34m[vite][39m [32m✓ built in 2.20s[39m
+[2m13:47:03[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[2m13:47:04[22m   [34m├─[39m [2m/catalogo/index.html[22m [2m(+17ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/como-nace-un-mini-planeta/index.html[22m [2m(+6ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-la-raca/aterrizar/index.html[22m [2m(+4ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-albero-alto/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-alquezar/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-anciles/aterrizar/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-bejenado/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castillosaumur/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castilloloarre/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castillo-de-montearagon/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-collarada/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-comodoto/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pacino/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-dunedupilat/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-eriste/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-porron-1/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-porron-2/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-espelunciecha/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fiordo-de-montearagon/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fenias/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-frankfurt/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-garmo-negro/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-gracionepel/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-houratatere/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-la-concha-san-sebastian/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-lacristalliere/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-maladeta-oriental/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-mallos-de-riglos/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peine-del-viento-san-sebastian/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pena-medio/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-aspe/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-penanevera/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-piedra-cobertera/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pico-de-la-garganta/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pelopin/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pineta-120m/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pineta-500m/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-punta-cochaldo/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-puntadelacuta/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-puntarbenuso/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-riglos/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tierz-niebla/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tierz-nieve/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-toronzue/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-torrazaescuer/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-torre-vigilancia-saso/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tournelon-blanc/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tozal-de-las-comas-bike/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tozal-de-las-comas/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-vadiello/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-trollfjordvatnet/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-valle-de-tena/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-catedral-huesca/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-holmvassfjellet/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-venecia/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-rapitan/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-arguis/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peña-sabocos/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pantano-de-arguis/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-quinzano/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-graus/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fort-du-portalet/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-collado-musales/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tres-guegas/aterrizar/index.html[22m [2m(+1ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-benasque/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-hayedo-peiro/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-mars-perseverance/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peiro/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-bacun/aterrizar/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-la-raca/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-albero-alto/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-alquezar/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-anciles/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-bejenado/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castillosaumur/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castilloloarre/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-castillo-de-montearagon/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-collarada/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-comodoto/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pacino/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-dunedupilat/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-eriste/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-porron-1/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-porron-2/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-espelunciecha/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fiordo-de-montearagon/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fenias/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-frankfurt/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-garmo-negro/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-gracionepel/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-houratatere/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-la-concha-san-sebastian/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-lacristalliere/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-maladeta-oriental/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-mallos-de-riglos/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peine-del-viento-san-sebastian/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pena-medio/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-aspe/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-penanevera/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-piedra-cobertera/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pico-de-la-garganta/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pelopin/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pineta-120m/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pineta-500m/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-punta-cochaldo/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-puntadelacuta/index.html[22m [2m(+11ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-puntarbenuso/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-riglos/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tierz-niebla/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tierz-nieve/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-toronzue/index.html[22m [2m(+14ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-torrazaescuer/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-torre-vigilancia-saso/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tournelon-blanc/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tozal-de-las-comas-bike/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tozal-de-las-comas/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-vadiello/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-trollfjordvatnet/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-valle-de-tena/index.html[22m [2m(+4ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-catedral-huesca/index.html[22m [2m(+4ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-holmvassfjellet/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-venecia/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-rapitan/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-arguis/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peña-sabocos/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-pantano-de-arguis/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-quinzano/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-graus/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-fort-du-portalet/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-collado-musales/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-tres-guegas/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-benasque/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-hayedo-peiro/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-mars-perseverance/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-peiro/index.html[22m [2m(+2ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/planetas/planeta-bacun/index.html[22m [2m(+3ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/sobre/index.html[22m [2m(+4ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/sobre-el-creador/index.html[22m [2m(+5ms)[22m 
+[2m13:47:04[22m   [34m├─[39m [2m/index.html[22m [2m(+7ms)[22m 
+[2m13:47:04[22m [32m✓ Completed in 503ms.
+[39m
+[42m[30m generating optimized images [39m[49m
+[2m13:47:04[22m   [32m▶[39m /_astro/tripodenodal.iIyMSjAf_ZdFoBH.webp [2m(reused cache entry)[22m [2m(+4ms)[22m [2m(1/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/logoMiniPlanetas.vAYoJu9s_Z1mzfQG.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(2/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/Planeta_Fiordo-de-Montearagón.B96b2kCV_J4TEN.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(3/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/dron.CqvX1Nat_1UK212.webp [2m(reused cache entry)[22m [2m(+5ms)[22m [2m(4/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/goproPano.BbgBZAX0_1lGATN.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(5/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/myriApp.CNpPexyp_Z1lsSsg.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(6/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/megusta.CEH0S33y_Z1LtKLx.webp [2m(reused cache entry)[22m [2m(+6ms)[22m [2m(7/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/proceso.C9jtsSWe_Z2falHp.webp [2m(reused cache entry)[22m [2m(+7ms)[22m [2m(8/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/creadorMP2.DAgxl2EH_Zl97dz.webp [2m(reused cache entry)[22m [2m(+7ms)[22m [2m(9/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/AlbertoEpic.DDNVG492_1JC4he.webp [2m(reused cache entry)[22m [2m(+7ms)[22m [2m(10/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/retrato.mLdvAFBL_Z1kTdqJ.webp [2m(reused cache entry)[22m [2m(+8ms)[22m [2m(11/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/edit.B8Fvy936_ZCkxby.webp [2m(reused cache entry)[22m [2m(+8ms)[22m [2m(12/15)[22m
+[2m13:47:04[22m   [32m▶[39m /_astro/Planeta_Bejenado.D38o5gjb_1Mfw2n.webp [2m(reused cache entry)[22m [2m(+9ms)[22m [2m(13/15)[22m
+[2m13:47:05[22m   [32m▶[39m /_astro/Planeta_Pico-de-la-Garganta.CCzRGnEL_1uCcwt.webp [2m(before: 547kB, after: 459kB)[22m [2m(+479ms)[22m [2m(14/15)[22m
+[2m13:47:18[22m   [32m▶[39m /_astro/Planeta_Rapitan.DOv9_WDt_Z1HN9bl.webp [2m(before: 16246kB, after: 7336kB)[22m [2m(+13.82s)[22m [2m(15/15)[22m
+[2m13:47:18[22m [32m✓ Completed in 13.83s.
+[39m
+[2m13:47:18[22m [34m[build][39m [32m✓ Completed in 18.11s.[39m
+[2m13:47:18[22m [34m[build][39m 139 page(s) built in [1m18.60s[22m
+[2m13:47:18[22m [34m[build][39m [1mComplete![22m
