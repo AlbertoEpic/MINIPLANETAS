@@ -16,8 +16,8 @@ Cuando hagas clic en el botón **"Compartir"** en la página de un planeta, apar
 
 ### 2. **f Facebook**
 - Abre Facebook Sharer en una ventana nueva
-- Comparte: título del planeta + enlace
-- Los metadatos de Open Graph se cargan automáticamente (incluida la imagen)
+- Comparte el enlace público del planeta; Facebook obtiene el título y la imagen de sus metadatos Open Graph.
+- La vista previa depende de Facebook y de su caché; el texto sugerido puede no aparecer.
 
 ### 3. **𝕏 X (Twitter)**
 - Abre la intención de tweet en X
@@ -51,6 +51,8 @@ Cuando hagas clic en el botón **"Compartir"** en la página de un planeta, apar
 4. Verás el menú con las 5 opciones
 5. Haz clic en cada opción para ver cómo funciona
 
+Incluso en `localhost` se comparte la URL canónica del sitio publicado, porque las redes sociales no pueden acceder a la página local. Para probar planetas o imágenes nuevos, primero hay que publicarlos. La vista previa mostrará la versión publicada, no los cambios locales pendientes.
+
 ### En Móvil:
 1. Abre un planeta desde tu teléfono
 2. Hace clic en "Compartir"
@@ -73,7 +75,7 @@ Cuando hagas clic en el botón **"Compartir"** en la página de un planeta, apar
 - **Título**: Nombre del planeta + " | MINIPLANETAS"
 - **Descripción**: "Descubre {Nombre del planeta}"
 - **Imagen**: Versión optimizada del mini-planeta (1200x1200)
-- **URL**: Enlace directo a la página del planeta
+- **URL**: Enlace canónico público a la página del planeta, también en las pruebas locales
 
 ### URLs de integración:
 ```

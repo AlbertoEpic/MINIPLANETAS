@@ -351,7 +351,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 							       <span>Aterrizar</span>
 						       </span>
 					       )}
-					<button type="button" class="highlight action-card" data-share-planet title="Click para compartir este planeta">
+					<button type="button" class="highlight action-card" data-share-planet aria-expanded="false" aria-controls="share-menu-container" title="Click para compartir este planeta">
 						<img src={shareIcon} alt="" class="action-icon" aria-hidden="true" />
 						<span>Compartir</span>
 					</button>
@@ -394,6 +394,26 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 			</div>
 			<div class="viewer-stage" data-viewer-stage>
 				<img src={viewerImagePath} alt={`Imagen completa de ${planet.name}`} data-viewer-image draggable="false" />
+			</div>
+		</div>
+
+		<div class="share-menu-container" id="share-menu-container">
+			<div class="share-menu" role="group" aria-label="Opciones de compartir">
+				<button type="button" class="share-option" data-share-method="native" aria-label="Compartir con dispositivo">
+					<span class="share-icon" aria-hidden="true">📤</span><span class="share-label">Compartir</span>
+				</button>
+				<button type="button" class="share-option" data-share-method="facebook" aria-label="Compartir en Facebook">
+					<span class="share-icon" aria-hidden="true">f</span><span class="share-label">Facebook</span>
+				</button>
+				<button type="button" class="share-option" data-share-method="twitter" aria-label="Compartir en X">
+					<span class="share-icon" aria-hidden="true">𝕏</span><span class="share-label">X</span>
+				</button>
+				<button type="button" class="share-option" data-share-method="bluesky" aria-label="Compartir en Bluesky">
+					<span class="share-icon" aria-hidden="true">🦋</span><span class="share-label">Bluesky</span>
+				</button>
+				<button type="button" class="share-option" data-share-method="copy" aria-label="Copiar enlace">
+					<span class="share-icon" aria-hidden="true">📋</span><span class="share-label">Copiar</span>
+				</button>
 			</div>
 		</div>
 
@@ -580,59 +600,21 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 				document.body.classList.remove('viewer-open');
 			};
 
-			const shareMenuContainer = document.createElement('div');
-			shareMenuContainer.className = 'share-menu-container';
-			shareMenuContainer.innerHTML = `
-				<div class="share-menu" role="menu" aria-label="Opciones de compartir">
-					<button type="button" class="share-option" data-share-method="native" aria-label="Compartir con dispositivo">
-						<span class="share-icon">📤</span>
-						<span class="share-label">Compartir</span>
-					</button>
-					<button type="button" class="share-option" data-share-method="facebook" aria-label="Compartir en Facebook">
-						<span class="share-icon">f</span>
-						<span class="share-label">Facebook</span>
-					</button>
-					<button type="button" class="share-option" data-share-method="twitter" aria-label="Compartir en X">
-						<span class="share-icon">𝕏</span>
-						<span class="share-label">X</span>
-					</button>
-					<button type="button" class="share-option" data-share-method="bluesky" aria-label="Compartir en Bluesky">
-						<span class="share-icon">🦋</span>
-						<span class="share-label">Bluesky</span>
-					</button>
-					<button type="button" class="share-option" data-share-method="copy" aria-label="Copiar enlace">
-						<span class="share-icon">📋</span>
-						<span class="share-label">Copiar</span>
-					</button>
-				</div>
-			`;
-			document.body.appendChild(shareMenuContainer);
-
-			const shareMenu = shareMenuContainer.querySelector('.share-menu');
+			const shareMenuContainer = document.getElementById('share-menu-container');
 			let shareMenuOpen = false;
 
-			const toggleShareMenu = () => {
-				shareMenuOpen = !shareMenuOpen;
-				shareMenuContainer.classList.toggle('is-open', shareMenuOpen);
-				if (shareMenuOpen) {
-					// Cerrar el menú si se hace click fuera
-					setTimeout(() => {
-						document.addEventListener('click', closeShareMenuOnClickOutside);
-					}, 0);
-				} else {
-					document.removeEventListener('click', closeShareMenuOnClickOutside);
-				}
+			const setShareMenuOpen = (open) => {
+				shareMenuOpen = open;
+				shareMenuContainer.classList.toggle('is-open', open);
+				shareButton?.setAttribute('aria-expanded', String(open));
 			};
 
-			const closeShareMenuOnClickOutside = (event) => {
-				if (!shareMenuContainer.contains(event.target)) {
-					shareMenuOpen = false;
-					shareMenuContainer.classList.remove('is-open');
-					document.removeEventListener('click', closeShareMenuOnClickOutside);
+			shareMenuContainer.addEventListener('click', (event) => {
+				if (event.target === shareMenuContainer) {
+					setShareMenuOpen(false);
 				}
-			};
+			});
 
-			// Agregar event listeners a los botones del menú
 			const shareOptionButtons = shareMenuContainer.querySelectorAll('[data-share-method]');
 			shareOptionButtons.forEach((btn) => {
 				btn.addEventListener('click', (e) => {
@@ -645,11 +627,10 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 			});
 
 			const sharePlanetVia = async (method) => {
-				const shareUrl = window.location.href;
+				const shareUrl = document.querySelector('link[rel="canonical"]').href;
 				const shareTitle = document.title;
 				const shareText = `Descubre ${shareTitle}`;
 				const imageUrl = mainImage?.getAttribute('data-share-src') || mainImage?.getAttribute('src');
-				const absoluteImageUrl = imageUrl ? new URL(imageUrl, window.location.origin).toString() : '';
 
 				const getImageBlob = async () => {
 					if (!imageUrl) return null;
@@ -700,7 +681,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 							try {
 								const sharedWithImage = await tryShareWithImage();
 								if (sharedWithImage) {
-									toggleShareMenu();
+									setShareMenuOpen(false);
 									return;
 								}
 
@@ -709,7 +690,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 									text: shareText,
 									url: shareUrl,
 								});
-								toggleShareMenu();
+								setShareMenuOpen(false);
 								return;
 							} catch (error) {
 								if (error?.name !== 'AbortError') {
@@ -726,7 +707,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 						url.searchParams.set('u', shareUrl);
 						url.searchParams.set('quote', shareText);
 						window.open(url.toString(), 'facebook-share', 'width=600,height=400');
-						toggleShareMenu();
+						setShareMenuOpen(false);
 						break;
 					}
 
@@ -735,7 +716,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 						url.searchParams.set('url', shareUrl);
 						url.searchParams.set('text', shareText);
 						window.open(url.toString(), 'twitter-share', 'width=550,height=420');
-						toggleShareMenu();
+						setShareMenuOpen(false);
 						break;
 					}
 
@@ -743,7 +724,7 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 						const url = new URL('https://bsky.app/intent/compose');
 						url.searchParams.set('text', `${shareText}\n\n${shareUrl}`);
 						window.open(url.toString(), 'bluesky-share', 'width=600,height=400');
-						toggleShareMenu();
+						setShareMenuOpen(false);
 						break;
 					}
 
@@ -760,14 +741,14 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 							document.body.removeChild(tempInput);
 							alert('Enlace copiado al portapapeles');
 						}
-						toggleShareMenu();
+						setShareMenuOpen(false);
 						break;
 					}
 				}
 			};
 
 			const sharePlanet = () => {
-				toggleShareMenu();
+				setShareMenuOpen(!shareMenuOpen);
 			};
 
 			const likeStorageScope = currentPlanetSlug || window.location.pathname;
@@ -1041,9 +1022,8 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 			document.addEventListener('keydown', (event) => {
 				if (event.key === 'Escape') {
 					if (shareMenuOpen) {
-						shareMenuOpen = false;
-						shareMenuContainer.classList.remove('is-open');
-						document.removeEventListener('click', closeShareMenuOnClickOutside);
+						setShareMenuOpen(false);
+						shareButton?.focus();
 					} else {
 						closeViewer();
 					}
@@ -1582,10 +1562,14 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 		inset: 0;
 		z-index: 50;
 		pointer-events: none;
+		visibility: hidden;
+		opacity: 0;
 	}
 
 	.share-menu-container.is-open {
 		pointer-events: auto;
+		visibility: visible;
+		opacity: 1;
 	}
 
 	.share-menu {
@@ -1602,13 +1586,15 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 		background: linear-gradient(135deg, rgba(18, 12, 32, 0.96), rgba(30, 18, 50, 0.92));
 		backdrop-filter: blur(16px);
 		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
-		transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+		transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms ease;
 		pointer-events: none;
+		opacity: 0;
 	}
 
 	.share-menu-container.is-open .share-menu {
 		transform: translateX(-50%) translateY(0);
 		pointer-events: auto;
+		opacity: 1;
 	}
 
 	.share-option {
