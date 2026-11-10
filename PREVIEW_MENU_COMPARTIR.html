@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Previa - Menú de Compartir MINIPLANETAS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(150deg, #0e162e, #07040f 60%, #1a0936);
+            color: #f7f2ff;
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(120deg, #ffb74d, #4dd0e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: rgba(247, 242, 255, 0.78);
+            font-size: 1rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: #ffb74d;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .demo-box {
+            background: linear-gradient(135deg, rgba(18, 12, 32, 0.96), rgba(30, 18, 50, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-box.button-demo {
+            background: rgba(77, 208, 225, 0.08);
+            border: 1px solid rgba(77, 208, 225, 0.42);
+            gap: 1rem;
+        }
+
+        .demo-button {
+            display: flex;
+            flex: 1;
+            min-height: 5.35rem;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.36rem;
+            padding: 0.62rem 0.45rem;
+            border-radius: 5px;
+            border: 1px solid rgba(77, 208, 225, 0.42);
+            background: linear-gradient(120deg, rgba(255, 183, 77, 0.2), rgba(77, 208, 225, 0.24));
+            color: #f7f2ff;
+            cursor: pointer;
+            transition: all 200ms ease;
+            font-family: inherit;
+            width: 100px;
+            text-align: center;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(77, 208, 225, 0.25);
+        }
+
+        .action-icon {
+            width: 100px;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .action-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .share-menu-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(135deg, rgba(18, 12, 32, 0.96), rgba(30, 18, 50, 0.92));
+            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .share-option-demo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 0.7rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: #f7f2ff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms ease;
+            white-space: nowrap;
+        }
+
+        .share-option-demo:hover {
+            background: rgba(77, 208, 225, 0.18);
+            border-color: rgba(77, 208, 225, 0.5);
+            transform: translateX(4px);
+        }
+
+        .share-icon-demo {
+            display: inline-block;
+            min-width: 1.2rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .share-label-demo {
+            flex: 1;
+            text-align: left;
+        }
+
+        .description-box {
+            background: rgba(77, 208, 225, 0.08);
+            border: 1px solid rgba(77, 208, 225, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            color: rgba(247, 242, 255, 0.9);
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text strong {
+            color: #ffb74d;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .code-snippet {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #4dd0e1;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #4dd0e1;
+            color: #07040f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0.5rem 0.25rem 0.5rem 0;
+        }
+
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .flow-step {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .flow-number {
+            background: #ffb74d;
+            color: #07040f;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .flow-content {
+            flex: 1;
+        }
+
+        .arrow-down {
+            text-align: center;
+            color: #4dd0e1;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌍 Menú de Compartir MINIPLANETAS</h1>
+        <p>Vista previa de la nueva funcionalidad de compartir</p>
+    </div>
+
+    <div class="container">
+        <!-- SECCIÓN 1: BOTÓN ORIGINAL -->
+        <div class="section">
+            <h2>Estado Inicial</h2>
+            <div class="demo-box button-demo">
+                <p style="text-align: center; color: rgba(247, 242, 255, 0.78); margin-bottom: 1rem;">
+                    Botones de acción principales
+                </p>
+                <div style="display: flex; gap: 1rem; width: 100%; justify-content: center;">
+                    <button class="demo-button">
+                        <span class="action-icon">🖥️</span>
+                        <span class="action-label">Pantalla completa</span>
+                    </button>
+                    <button class="demo-button">
+                        <span class="action-icon">🪂</span>
+                        <span class="action-label">Aterrizar</span>
+                    </button>
+                    <button class="demo-button">
+                        <span class="action-icon">📤</span>
+                        <span class="action-label">Compartir</span>
+                    </button>
+                </div>
+            </div>
+            <p style="text-align: center; color: rgba(247, 242, 255, 0.7); font-size: 0.9rem; margin-top: 1rem;">
+                Al hacer clic en "Compartir" aparece el menú...
+            </p>
+        </div>
+
+        <!-- SECCIÓN 2: MENÚ DE COMPARTIR -->
+        <div class="section">
+            <h2>Menú Desplegable</h2>
+            <div class="demo-box">
+                <p style="text-align: center; color: rgba(247, 242, 255, 0.78); margin-bottom: 1rem; font-size: 0.9rem;">
+                    ↓ Se muestra este menú ↓
+                </p>
+                <div class="share-menu-demo">
+                    <button class="share-option-demo">
+                        <span class="share-icon-demo">📤</span>
+                        <span class="share-label-demo">Compartir</span>
+                    </button>
+                    <button class="share-option-demo">
+                        <span class="share-icon-demo">f</span>
+                        <span class="share-label-demo">Facebook</span>
+                    </button>
+                    <button class="share-option-demo">
+                        <span class="share-icon-demo">𝕏</span>
+                        <span class="share-label-demo">X</span>
+                    </button>
+                    <button class="share-option-demo">
+                        <span class="share-icon-demo">🦋</span>
+                        <span class="share-label-demo">Bluesky</span>
+                    </button>
+                    <button class="share-option-demo">
+                        <span class="share-icon-demo">📋</span>
+                        <span class="share-label-demo">Copiar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARACTERÍSTICAS Y OPCIONES -->
+    <div style="max-width: 1000px; width: 100%;">
+        <h2 style="font-size: 1.5rem; color: #ffb74d; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.9rem; margin: 3rem 0 1.5rem;">
+            ✨ Opciones de Compartir
+        </h2>
+        
+        <div class="feature-list">
+            <div class="feature-item">
+                <div class="feature-icon">📤</div>
+                <div class="feature-text">
+                    <strong>Compartir (API Nativa)</strong>
+                    Usa el menú nativo del dispositivo (Web Share API). En móviles, muestra todas las apps disponibles. Incluye la imagen del planeta cuando es posible.
+                    <div style="margin-top: 0.5rem;">
+                        <span class="badge">iOS</span>
+                        <span class="badge">Android</span>
+                        <span class="badge">Windows 10+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">f</div>
+                <div class="feature-text">
+                    <strong>Facebook</strong>
+                    Abre el diálogo de Facebook Sharer con la URL y descripción del planeta. Los metadatos Open Graph se cargan automáticamente incluyendo la imagen.
+                    <div class="code-snippet">
+facebook.com/sharer/sharer.php?u={url}&quote={descripción}
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">𝕏</div>
+                <div class="feature-text">
+                    <strong>X (Antiguo Twitter)</strong>
+                    Abre la intención de tweet con la descripción y URL del planeta. Permite editar antes de publicar.
+                    <div class="code-snippet">
+twitter.com/intent/tweet?url={url}&text={descripción}
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🦋</div>
+                <div class="feature-text">
+                    <strong>Bluesky</strong>
+                    Abre Bluesky en modo de redacción con la descripción y URL. Formato: "Descubre [nombre]\n\n[URL]"
+                    <div class="code-snippet">
+bsky.app/intent/compose?text={descripción}%0A%0A{url}
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📋</div>
+                <div class="feature-text">
+                    <strong>Copiar Enlace</strong>
+                    Copia la URL del planeta al portapapeles. Funciona como fallback y es universal (siempre disponible).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLUJO DE INTERACCIÓN -->
+    <div style="max-width: 1000px; width: 100%; margin-top: 3rem;">
+        <h2 style="font-size: 1.5rem; color: #ffb74d; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.9rem; margin: 0 0 1.5rem;">
+            🔄 Flujo de Interacción
+        </h2>
+        
+        <div class="flow">
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content">
+                    Usuario hace clic en botón "Compartir"
+                </div>
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content">
+                    Aparece el menú de compartir con 5 opciones
+                </div>
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content">
+                    Usuario selecciona una opción
+                </div>
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content">
+                    Se abre la plataforma correspondiente o se copia al portapapeles
+                </div>
+            </div>
+            <div class="arrow-down">↓</div>
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div class="flow-content">
+                    El menú se cierra automáticamente
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DATOS COMPARTIDOS -->
+    <div style="max-width: 1000px; width: 100%; margin-top: 3rem; margin-bottom: 3rem;">
+        <h2 style="font-size: 1.5rem; color: #ffb74d; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.9rem; margin: 0 0 1.5rem;">
+            📊 Datos Compartidos
+        </h2>
+        
+        <div class="description-box">
+            <strong style="display: block; margin-bottom: 1rem; color: #4dd0e1;">Cada compartición incluye:</strong>
+            
+            <div style="display: grid; gap: 1rem;">
+                <div>
+                    <strong>📝 Título:</strong>
+                    <div class="code-snippet" style="margin: 0.5rem 0;">
+{Nombre del planeta} | MINIPLANETAS
+                    </div>
+                </div>
+
+                <div>
+                    <strong>📄 Descripción:</strong>
+                    <div class="code-snippet" style="margin: 0.5rem 0;">
+Descubre {Nombre del planeta}
+                    </div>
+                </div>
+
+                <div>
+                    <strong>🔗 Enlace:</strong>
+                    <div class="code-snippet" style="margin: 0.5rem 0;">
+albertoepic.github.io/MINIPLANETAS/planetas/{slug}/
+                    </div>
+                </div>
+
+                <div>
+                    <strong>🖼️ Imagen:</strong>
+                    <div class="code-snippet" style="margin: 0.5rem 0;">
+Mini-planeta en resolución 1200x1200px
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
