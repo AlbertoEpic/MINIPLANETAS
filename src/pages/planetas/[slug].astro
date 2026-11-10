@@ -632,6 +632,18 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 				}
 			};
 
+			// Agregar event listeners a los botones del menú
+			const shareOptionButtons = shareMenuContainer.querySelectorAll('[data-share-method]');
+			shareOptionButtons.forEach((btn) => {
+				btn.addEventListener('click', (e) => {
+					e.stopPropagation();
+					const method = btn.getAttribute('data-share-method');
+					if (method) {
+						sharePlanetVia(method);
+					}
+				});
+			});
+
 			const sharePlanetVia = async (method) => {
 				const shareUrl = window.location.href;
 				const shareTitle = document.title;
@@ -997,15 +1009,6 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 				descriptionEl.classList.toggle('is-collapsed', !willExpand);
 				descriptionToggle.textContent = willExpand ? 'Leer menos' : 'Leer más...';
 				descriptionToggle.setAttribute('aria-expanded', String(willExpand));
-			});
-
-			shareMenu?.querySelectorAll('[data-share-method]').forEach((btn) => {
-				btn.addEventListener('click', (e) => {
-					const method = btn.getAttribute('data-share-method');
-					if (method) {
-						sharePlanetVia(method);
-					}
-				});
 			});
 
 			mainImage?.addEventListener('click', openViewer);
@@ -1577,7 +1580,6 @@ const nextUrl = toBasePath(`planetas/${nextPlanet.slug}/`);
 	.share-menu-container {
 		position: fixed;
 		inset: 0;
-		display: none;
 		z-index: 50;
 		pointer-events: none;
 	}
