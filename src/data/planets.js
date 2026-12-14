@@ -907,7 +907,7 @@ Debido a su peculiar deriva y rotación errática en el vacío, este miniplaneta
     slug: 'planeta-guara',
     name: 'Planeta Tozal de Guara',
     image: '../../assets/planets/Planeta_Guara.jpg',
-    image360: '/pano360/PANO_guara.jpg',
+    image360: '/pano360/PANO_Guara.jpg',
     description: `Los sensores de largo alcance de la factoría SQLP han cartografiado un mundo de contrastes extremos en el sector pirenaico del cosmos: el imponente Planeta 6U4R4. Su superficie exhibe una orografía profundamente turbulenta, esculpida por cataclismos geológicos que han levantado crestas afiladas y abismos vertiginosos donde la gravedad parece desafiar toda lógica.
 
 Al escrutar el horizonte en las imágenes de alta resolución, los analistas han identificado tres claves fundamentales que definen este enclave:
