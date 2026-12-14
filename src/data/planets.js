@@ -902,6 +902,28 @@ Debido a su peculiar deriva y rotación errática en el vacío, este miniplaneta
     coordinates: "42°40'58.5\"N 0°27'50.8\"W",
     discoveryDate: '2026-11-06',
     equipment: 'DJI Mini 5 pro'
+  },
+  {
+    slug: 'planeta-guara',
+    name: 'Planeta Tozal de Guara',
+    image: '../../assets/planets/Planeta_Guara.jpg',
+    image360: '/pano360/PANO_guara.jpg',
+    description: `Los sensores de largo alcance de la factoría SQLP han cartografiado un mundo de contrastes extremos en el sector pirenaico del cosmos: el imponente Planeta 6U4R4. Su superficie exhibe una orografía profundamente turbulenta, esculpida por cataclismos geológicos que han levantado crestas afiladas y abismos vertiginosos donde la gravedad parece desafiar toda lógica.
+
+Al escrutar el horizonte en las imágenes de alta resolución, los analistas han identificado tres claves fundamentales que definen este enclave:
+
+Las Reservas Glaciares: En la lejanía, emergiendo entre las sombras de la curvatura planetaria, se alzan gigantescas cadenas montañosas coronadas de nieve perpetua, lo que confirma la existencia de valiosas reservas de agua congelada en sus cumbres más altas.
+
+El Océano Blanco: En la cara bañada directamente por la luz de su estrella, se extiende un fenómeno atmosférico insólito: un inmenso mar denso y ondulante compuesto por alguna sustancia desconocida que recuerda al algodón. Será imprescindible enviar una sonda de penetración atmosférica para investigar la verdadera naturaleza de este océano blanco que oculta las tierras bajas.
+
+La Atalaya del Abismo: Como ya hemos documentado en otros mundos fronterizos de la galaxia, en la cima más expuesta de este titán rocoso se ha descubierto un solitario puesto de vigía estelar. Junto a la baliza de observación, nuestros escáneres han captado un extraño y rudimentario medio de transporte de dos ruedas; un vehículo todoterreno diseñado para permitir al vigilante descender a toda velocidad hacia las profundidades de algún desfiladero oculto donde se halla su verdadero puesto de mando.
+
+El Planeta 6U4R4 permanece así como un baluarte inexpugnable sobre las nubes, un puesto de avanzada desde donde un centinela solitario escruta el infinito sobre un mar de misterio.`,
+    nombreCientifico: '6U4R4',
+    location: 'Galaxia de 6U4R4',
+    coordinates: "42°17'19.5\"N 0°13'46.0\"W",
+    discoveryDate: '2026-12-08',
+    equipment: 'DJI Osmo Action 5 pro'
   }
 
 ];
